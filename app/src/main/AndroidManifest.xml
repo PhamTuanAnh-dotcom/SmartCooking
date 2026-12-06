@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Quyền truy cập Internet để gọi Gemini API -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Smart_cooking">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false"
+            android:label="Đăng Nhập"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.auth.RegisterActivity"
+            android:exported="false"
+            android:label="Đăng Ký"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.admin.AdminActivity"
+            android:exported="false"
+            android:label="Quản Trị Hệ Thống"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.cooking.CookingStepActivity"
+            android:exported="false"
+            android:label="Chế Độ Nấu Từng Bước"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.ai.AiChatbotActivity"
+            android:exported="false"
+            android:label="Chatbot AI"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.recipe.RecipeDetailActivity"
+            android:exported="false"
+            android:label="Chi Tiết Công Thức"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.recipe.AddEditRecipeActivity"
+            android:exported="false"
+            android:label="Thêm Công Thức Mới"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
