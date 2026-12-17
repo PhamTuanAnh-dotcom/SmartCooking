@@ -1,11 +1,16 @@
 package com.example.smart_cooking.ui.recipe
 
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.ImageView
+import android.widget.MediaController
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -22,6 +27,8 @@ import com.example.smart_cooking.data.local.session.SessionManager
 import com.example.smart_cooking.data.repository.CommentRepository
 import com.example.smart_cooking.databinding.ActivityRecipeDetailBinding
 import com.example.smart_cooking.ui.common.FoodStyle
+import com.example.smart_cooking.ui.common.GalleryAdapter
+import com.example.smart_cooking.ui.common.RecipeMedia
 import com.example.smart_cooking.ui.ai.AiChatbotActivity
 import com.example.smart_cooking.ui.community.CommentAdapter
 import com.example.smart_cooking.ui.cooking.CookingStepActivity
@@ -186,6 +193,7 @@ class RecipeDetailActivity : AppCompatActivity() {
 
         // Ảnh bìa: ảnh từ thư viện nếu có, không thì emoji trên nền màu theo danh mục
         FoodStyle.bindCover(recipe, binding.heroCover, binding.ivDetailPhoto, binding.tvDetailEmoji, maxPx = 1080)
+        bindMedia(recipe)
 
         updateFavoriteButton(recipe.isFavorite)
 
@@ -194,6 +202,89 @@ class RecipeDetailActivity : AppCompatActivity() {
             binding.btnDetailDelete.visibility = View.VISIBLE
         } else {
             binding.btnDetailDelete.visibility = View.GONE
+        }
+    }
+
+    /** Ảnh phụ, video trong máy và link video. Thẻ chỉ hiện khi món có ít nhất một thứ. */
+    private fun bindMedia(recipe: RecipeEntity) {
+        val gallery = RecipeMedia.parseGallery(recipe.galleryImages)
+        val hasLocalVideo = recipe.videoUri.isNotBlank()
+        val hasLink = recipe.videoUrl.isNotBlank()
+
+        binding.cardDetailMedia.visibility =
+            if (gallery.isNotEmpty() || hasLocalVideo || hasLink) View.VISIBLE else View.GONE
+        binding.tvMediaHeader.text = when {
+            gallery.isEmpty() -> "Video hướng dẫn"
+            !hasLocalVideo && !hasLink -> "Ảnh món ăn (${gallery.size})"
+            else -> "Ảnh & video"
+        }
+
+        // Dải ảnh: bấm để xem toàn màn hình
+        binding.rvDetailGallery.visibility = if (gallery.isNotEmpty()) View.VISIBLE else View.GONE
+        if (gallery.isNotEmpty()) {
+            binding.rvDetailGallery.adapter = GalleryAdapter(
+                removable = false,
+                onClick = { position -> showImageFullScreen(gallery[position]) }
+            ).also { it.submit(gallery) }
+        }
+
+        // Link ngoài: mở bằng YouTube hoặc trình duyệt
+        binding.btnOpenVideoLink.visibility = if (hasLink) View.VISIBLE else View.GONE
+        binding.btnOpenVideoLink.setOnClickListener {
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(recipe.videoUrl))) }
+                .onFailure { Toast.makeText(this, "Không mở được link video", Toast.LENGTH_SHORT).show() }
+        }
+
+        binding.cardVideo.visibility = if (hasLocalVideo) View.VISIBLE else View.GONE
+        if (hasLocalVideo) setupVideo(Uri.parse(recipe.videoUri))
+    }
+
+    private fun setupVideo(uri: Uri) {
+        val video = binding.vvRecipeVideo
+        val controller = MediaController(this).apply { setAnchorView(binding.cardVideo) }
+        video.setMediaController(controller)
+        video.setVideoURI(uri)
+        video.setOnPreparedListener { player ->
+            player.isLooping = false
+            // Hiện khung hình đầu làm ảnh xem trước
+            if (!video.isPlaying) video.seekTo(1)
+        }
+        video.setOnCompletionListener { binding.btnPlayVideo.visibility = View.VISIBLE }
+        video.setOnErrorListener { _, _, _ ->
+            binding.btnPlayVideo.visibility = View.GONE
+            binding.tvVideoError.visibility = View.VISIBLE
+            true
+        }
+        binding.btnPlayVideo.setOnClickListener {
+            binding.btnPlayVideo.visibility = View.GONE
+            video.start()
+            controller.show()
+        }
+    }
+
+    private fun showImageFullScreen(uri: String) {
+        val bitmap = FoodStyle.decodeScaled(this, Uri.parse(uri), 1600)
+        if (bitmap == null) {
+            Toast.makeText(this, "Không mở được ảnh, có thể ảnh đã bị xóa khỏi máy", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val image = ImageView(this).apply {
+            setImageBitmap(bitmap)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(Color.BLACK)
+            contentDescription = "Ảnh món ăn"
+            setOnClickListener { dialog.dismiss() }
+        }
+        dialog.setContentView(image)
+        dialog.show()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (binding.vvRecipeVideo.isPlaying) {
+            binding.vvRecipeVideo.pause()
+            binding.btnPlayVideo.visibility = View.VISIBLE
         }
     }
 

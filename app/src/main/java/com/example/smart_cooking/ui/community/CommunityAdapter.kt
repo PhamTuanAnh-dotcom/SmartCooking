@@ -53,7 +53,7 @@ class CommunityAdapter(
             tvPostCategoryTime.text = "${post.category} • ⏱️ ${post.prepTimeMinutes + post.cookTimeMinutes} phút"
             tvPostTitle.text = post.title
             tvPostDescription.text = post.description
-            tvPostEmoji.text = post.iconEmoji
+            tvPostEmoji.text = post.iconEmoji.replace("🤖", "👨‍🍳")
 
             btnLikePost.text = "❤️ Thả tim (${post.likeCount})"
 

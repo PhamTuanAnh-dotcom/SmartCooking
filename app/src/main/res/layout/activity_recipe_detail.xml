@@ -223,7 +223,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:text="🤖  Hỏi AI về món này"
+                android:text="👨‍🍳  Hỏi AI về món này"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:cornerRadius="18dp" />
@@ -292,6 +292,117 @@
                         android:text="• 3 quả Trứng gà\n• 2 quả Cà chua\n• Hành lá"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Ảnh & video: chỉ hiện khi món có ảnh phụ hoặc video -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDetailMedia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="1dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_circle_soft"
+                            android:gravity="center"
+                            android:text="🎬"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/tvMediaHeader"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="Ảnh &amp; video"
+                            android:textAppearance="@style/TextAppearance.SmartCooking.SectionTitle" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="@color/divider_color" />
+
+                    <!-- Video chọn từ máy -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardVideo"
+                        android:layout_width="match_parent"
+                        android:layout_height="210dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@android:color/black"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <VideoView
+                            android:id="@+id/vvRecipeVideo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center" />
+
+                        <TextView
+                            android:id="@+id/btnPlayVideo"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_icon_glass"
+                            android:contentDescription="Phát video"
+                            android:gravity="center"
+                            android:paddingStart="4dp"
+                            android:text="▶"
+                            android:textColor="@color/white"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            android:id="@+id/tvVideoError"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:padding="16dp"
+                            android:text="Không mở được video.\nCó thể video đã bị xóa khỏi máy."
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Link video bên ngoài -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenVideoLink"
+                        style="@style/Widget.SmartCooking.Button.Tonal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="▶  Xem video hướng dẫn"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvDetailGallery"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:nestedScrollingEnabled="false"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

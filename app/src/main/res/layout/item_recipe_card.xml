@@ -78,7 +78,7 @@
                 android:background="@drawable/bg_badge_ai"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
-                android:text="🤖 AI"
+                android:text="👨‍🍳 AI"
                 android:textColor="@color/ai_purple"
                 android:textSize="10sp"
                 android:textStyle="bold"

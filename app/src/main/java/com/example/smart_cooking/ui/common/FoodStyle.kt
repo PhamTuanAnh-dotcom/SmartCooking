@@ -1,5 +1,6 @@
 package com.example.smart_cooking.ui.common
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -28,11 +29,11 @@ object FoodStyle {
      */
     fun bindCover(recipe: RecipeEntity, cover: View, photo: ImageView, emoji: TextView, maxPx: Int = 720) {
         cover.setBackgroundResource(tileFor(recipe.category))
-        emoji.text = recipe.iconEmoji.ifBlank { "🍳" }
+        emoji.text = recipe.iconEmoji.ifBlank { "🍳" }.replace("🤖", "👨‍🍳")
 
         val url = recipe.imageUrl
         val bitmap = if (url.startsWith("content://") || url.startsWith("file://")) {
-            decodeScaled(photo, Uri.parse(url), maxPx)
+            decodeScaled(photo.context, Uri.parse(url), maxPx)
         } else {
             null
         }
@@ -42,8 +43,9 @@ object FoodStyle {
         emoji.visibility = if (bitmap != null) View.GONE else View.VISIBLE
     }
 
-    private fun decodeScaled(view: View, uri: Uri, maxPx: Int): Bitmap? = runCatching {
-        val resolver = view.context.contentResolver
+    /** Đọc ảnh đã thu nhỏ; trả null nếu không còn quyền đọc hoặc ảnh đã bị xóa. */
+    fun decodeScaled(context: Context, uri: Uri, maxPx: Int): Bitmap? = runCatching {
+        val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
 

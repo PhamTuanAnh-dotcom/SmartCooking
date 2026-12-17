@@ -27,7 +27,7 @@ data class AiRecipeSuggestion(
     val matchPercentage: Int,
     val healthTip: String,
     val latencyMs: Long,
-    val iconEmoji: String = "🤖"
+    val iconEmoji: String = "👨‍🍳"
 )
 
 data class BenchmarkScenario(
@@ -561,7 +561,7 @@ class SmartAiEngine {
                     "Đảm bảo vệ sinh an toàn thực phẩm"
                 ),
                 latencyMs = 0,
-                iconEmoji = "🤖"
+                iconEmoji = "👨‍🍳"
             )
 
             Log.d(TAG, "GEMINI API SUCCESS")
@@ -762,7 +762,7 @@ class SmartAiEngine {
                     difficulty = item.optString("difficulty", "Dễ"),
                     ingredients = ingredients,
                     instructions = instructions,
-                    iconEmoji = "🤖",
+                    iconEmoji = "👨‍🍳",
                     isAiGenerated = true
                 )
             }

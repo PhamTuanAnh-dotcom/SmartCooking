@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.smart_cooking.data.local.dao.*
 import com.example.smart_cooking.data.local.entity.*
@@ -18,7 +19,7 @@ import com.example.smart_cooking.data.local.entity.*
         MealPlanEntity::class,
         LikeEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class SmartCookingDatabase : RoomDatabase() {
@@ -35,6 +36,15 @@ abstract class SmartCookingDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: SmartCookingDatabase? = null
 
+        // Thêm ảnh phụ và video cho công thức, giữ nguyên dữ liệu cũ
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE recipes ADD COLUMN galleryImages TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE recipes ADD COLUMN videoUri TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE recipes ADD COLUMN videoUrl TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getDatabase(context: Context): SmartCookingDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -42,6 +52,7 @@ abstract class SmartCookingDatabase : RoomDatabase() {
                     SmartCookingDatabase::class.java,
                     "smart_cooking_db"
                 )
+                    .addMigrations(MIGRATION_4_5)
                     .fallbackToDestructiveMigration()
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
