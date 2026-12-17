@@ -151,7 +151,7 @@
         app:cardBackgroundColor="@color/ai_bg"
         app:cardCornerRadius="16dp"
         app:cardElevation="0dp"
-        app:strokeColor="#E1BEE7"
+        app:strokeColor="@color/primary_container"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -173,7 +173,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Bấm nút dưới đây để chạy kiểm thử tự động 4 kịch bản (Nguyên liệu tối thiểu, Eat Clean, Món mặn, Món canh)."
-                android:textColor="#5E35B1"
+                android:textColor="@color/ai_purple"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton

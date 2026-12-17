@@ -1,5 +1,6 @@
 package com.example.smart_cooking.ui.community
 
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,9 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.smart_cooking.R
 import com.example.smart_cooking.data.local.entity.CommentEntity
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHolder>(DiffCallback) {
 
@@ -28,10 +32,30 @@ class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHold
     class CommentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val tvCommentUserName: TextView = itemView.findViewById(R.id.tvCommentUserName)
         private val tvCommentText: TextView = itemView.findViewById(R.id.tvCommentText)
+        private val tvCommentAvatar: TextView = itemView.findViewById(R.id.tvCommentAvatar)
+        private val tvCommentTime: TextView = itemView.findViewById(R.id.tvCommentTime)
+        private val tvCommentStars: TextView = itemView.findViewById(R.id.tvCommentStars)
 
         fun bind(comment: CommentEntity) {
             tvCommentUserName.text = comment.userName
             tvCommentText.text = comment.commentText
+            tvCommentAvatar.text = comment.userName.trim().firstOrNull()?.uppercase() ?: "?"
+
+            val stars = comment.ratingScore.coerceIn(0, 5)
+            tvCommentStars.text = "★".repeat(stars) + "☆".repeat(5 - stars)
+
+            tvCommentTime.text = timeAgo(comment.createdAt)
+        }
+
+        private fun timeAgo(createdAt: Long): String {
+            val diff = System.currentTimeMillis() - createdAt
+            return when {
+                diff < DateUtils.MINUTE_IN_MILLIS -> "Vừa xong"
+                diff < DateUtils.HOUR_IN_MILLIS -> "${diff / DateUtils.MINUTE_IN_MILLIS} phút trước"
+                diff < DateUtils.DAY_IN_MILLIS -> "${diff / DateUtils.HOUR_IN_MILLIS} giờ trước"
+                diff < DateUtils.WEEK_IN_MILLIS -> "${diff / DateUtils.DAY_IN_MILLIS} ngày trước"
+                else -> SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(createdAt))
+            }
         }
     }
 

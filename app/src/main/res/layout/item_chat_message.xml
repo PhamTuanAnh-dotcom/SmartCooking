@@ -5,47 +5,62 @@
     android:id="@+id/layoutChatContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="6dp"
-    android:orientation="vertical">
+    android:layout_marginVertical="5dp"
+    android:gravity="bottom|start"
+    android:orientation="horizontal">
+
+    <!-- Ảnh đại diện đầu bếp AI, chỉ hiện ở tin nhắn của bot -->
+    <ImageView
+        android:id="@+id/ivBotAvatar"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="@null"
+        android:src="@drawable/img_chef_logo" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardChatMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="2dp"
+        android:layout_marginEnd="40dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="1dp"
         app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
 
             <TextView
                 android:id="@+id/tvChatMessageText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
                 android:text="Xin chào! Tôi là Đầu bếp AI Smart Cooking."
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp" />
+                android:textSize="14sp" />
 
-            <!-- Option to Save Recipe into Room Database if Chatbot generated a recipe! -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveChatRecipe"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="💾 Lưu công thức này vào Room DB"
+                android:text="💾 Lưu công thức"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:visibility="gone"
                 app:backgroundTint="@color/primary"
-                app:cornerRadius="10dp" />
+                app:cornerRadius="12dp" />
 
+            <LinearLayout
+                android:id="@+id/layoutSuggestedRecipes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
         </LinearLayout>
-
     </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>

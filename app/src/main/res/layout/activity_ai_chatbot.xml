@@ -5,75 +5,120 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
+    android:background="@drawable/bg_toolbar_gradient"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Header: avatar đầu bếp AI + trạng thái -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarChatbot"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="72dp"
+        android:background="@android:color/transparent"
+        app:contentInsetStartWithNavigation="0dp"
+        app:navigationIcon="@drawable/ic_back">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbarChatbot"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/ai_purple"
-            app:navigationIcon="@drawable/ic_back"
-            app:title="🤖 Chatbot Đầu Bếp AI"
-            app:titleTextColor="@color/white"
-            app:subtitle="Hỏi đáp nấu ăn, quy đổi &amp; thay thế nguyên liệu"
-            app:subtitleTextColor="#E1BEE7" />
-    </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvChatMessages"
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_chef_logo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đầu bếp AI"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="● Sẵn sàng tư vấn món ăn"
+                    android:textColor="@color/text_on_primary_soft"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- Khu vực tin nhắn bo góc phía trên -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="12dp"
-        android:clipToPadding="false"
-        tools:listitem="@layout/item_chat_message" />
+        android:background="@drawable/bg_sheet_top"
+        android:orientation="vertical">
 
-    <!-- Chat Input Container -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="8dp"
-        app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:strokeColor="@color/divider_color"
-        app:strokeWidth="1dp">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvChatMessages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingHorizontal="14dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="8dp"
+            tools:listitem="@layout/item_chat_message" />
 
+        <!-- Ô nhập tin nhắn -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="6dp"
-            android:gravity="center_vertical">
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="10dp">
 
             <EditText
                 android:id="@+id/etChatMessage"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_input_box"
-                android:hint="Hỏi AI (vd: Thay hành tây bằng gì?)..."
-                android:inputType="text"
-                android:paddingHorizontal="14dp"
+                android:background="@drawable/bg_search_pill"
+                android:backgroundTint="@color/input_bg"
+                android:hint="Hỏi đầu bếp AI… (vd: trứng nấu gì?)"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4"
+                android:minHeight="48dp"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="12dp"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_hint"
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSendChat"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                style="@style/Widget.Material3.Button.Icon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 android:layout_marginStart="8dp"
-                android:text="Gửi"
-                app:backgroundTint="@color/ai_purple"
-                app:cornerRadius="12dp" />
+                android:contentDescription="Gửi"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="26dp"
+                app:icon="@drawable/ic_send"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="22dp"
+                app:iconTint="@color/white" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
 </LinearLayout>

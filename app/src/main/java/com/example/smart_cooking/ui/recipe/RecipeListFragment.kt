@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.example.smart_cooking.R
 import com.example.smart_cooking.databinding.FragmentRecipeListBinding
 import kotlinx.coroutines.flow.collectLatest
@@ -54,7 +54,7 @@ class RecipeListFragment : Fragment() {
                 viewModel.toggleFavorite(recipe)
             }
         )
-        binding.rvRecipes.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvRecipes.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvRecipes.adapter = adapter
     }
 

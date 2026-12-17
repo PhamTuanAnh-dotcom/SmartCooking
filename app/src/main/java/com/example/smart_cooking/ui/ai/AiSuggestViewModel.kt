@@ -8,10 +8,8 @@ import com.example.smart_cooking.ai.SmartAiEngine
 import com.example.smart_cooking.data.local.database.SmartCookingDatabase
 import com.example.smart_cooking.data.local.entity.AiEvaluationLogEntity
 import com.example.smart_cooking.data.local.entity.RecipeEntity
-import com.example.smart_cooking.data.local.entity.ShoppingItemEntity
 import com.example.smart_cooking.data.repository.AiEvaluationRepository
 import com.example.smart_cooking.data.repository.RecipeRepository
-import com.example.smart_cooking.data.repository.ShoppingRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -19,7 +17,6 @@ import kotlinx.coroutines.launch
 class AiSuggestViewModel(application: Application) : AndroidViewModel(application) {
 
     private val recipeRepo: RecipeRepository
-    private val shoppingRepo: ShoppingRepository
     private val aiLogRepo: AiEvaluationRepository
     private val aiEngine = SmartAiEngine()
 
@@ -35,7 +32,6 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
     init {
         val db = SmartCookingDatabase.getDatabase(application)
         recipeRepo = RecipeRepository(db.recipeDao())
-        shoppingRepo = ShoppingRepository(db.shoppingDao())
         aiLogRepo = AiEvaluationRepository(db.aiEvaluationDao())
     }
 
@@ -91,25 +87,6 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
             )
             recipeRepo.insertRecipe(recipe)
             _statusMessage.value = "✅ Đã lưu công thức '${suggestion.title}' vào Room DB thành công!"
-        }
-    }
-
-    fun addMissingIngredientsToShoppingList(missingIngredients: List<String>, recipeTitle: String) {
-        if (missingIngredients.isEmpty()) {
-            _statusMessage.value = "Tủ lạnh của bạn đã có đủ nguyên liệu!"
-            return
-        }
-
-        viewModelScope.launch {
-            val items = missingIngredients.map { name ->
-                ShoppingItemEntity(
-                    name = name,
-                    quantity = "Cần cho món $recipeTitle",
-                    isChecked = false
-                )
-            }
-            shoppingRepo.insertAll(items)
-            _statusMessage.value = "🛒 Đã thêm ${items.size} nguyên liệu còn thiếu vào Danh sách mua sắm!"
         }
     }
 

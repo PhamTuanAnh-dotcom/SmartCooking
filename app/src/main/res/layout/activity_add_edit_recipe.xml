@@ -16,7 +16,7 @@
             android:id="@+id/toolbarAdd"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/primary"
+            android:background="@drawable/bg_toolbar_gradient"
             app:navigationIcon="@drawable/ic_back"
             app:title="Thêm Công Thức Mới"
             app:titleTextColor="@color/white" />

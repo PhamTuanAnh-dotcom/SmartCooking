@@ -1,19 +1,155 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Smart_cooking" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Brand Colors -->
+
+    <!-- Giao diện sáng, tông xanh lá. Các layout dùng nền trắng cố định nên không bật chế độ tối. -->
+    <style name="Base.Theme.Smart_cooking" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
-        <item name="colorSecondary">@color/secondary</item>
-        <item name="android:statusBarColor">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/primary_deep</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
 
-        <!-- Ensure Surface & Backgrounds remain crisp and readable -->
-        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSecondary">@color/mint</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/primary_deep</item>
+
+        <item name="colorTertiary">@color/secondary</item>
+        <item name="colorTertiaryContainer">@color/secondary_container</item>
+
+        <item name="colorError">@color/accent_coral</item>
+
         <item name="android:colorBackground">@color/background_light</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/primary_soft</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/primary_soft</item>
+        <item name="colorSurfaceContainer">@color/primary_soft</item>
+        <item name="colorSurfaceContainerHigh">@color/primary_container</item>
+        <item name="colorOutline">@color/input_stroke</item>
+        <item name="colorOutlineVariant">@color/divider_color</item>
 
-        <!-- Text Colors -->
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/white</item>
+
+        <!-- Kiểu mặc định cho các thành phần -->
+        <item name="materialButtonStyle">@style/Widget.SmartCooking.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SmartCooking.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.SmartCooking.Card</item>
+        <item name="chipStyle">@style/Widget.SmartCooking.Chip</item>
+        <item name="bottomNavigationStyle">@style/Widget.SmartCooking.BottomNav</item>
+        <item name="floatingActionButtonStyle">@style/Widget.SmartCooking.Fab</item>
+        <item name="toolbarStyle">@style/Widget.SmartCooking.Toolbar</item>
     </style>
 
     <style name="Theme.Smart_cooking" parent="Base.Theme.Smart_cooking" />
+
+    <style name="Widget.SmartCooking.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/primary_container</item>
+        <item name="android:textColor">@color/primary_deep</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="checkedIconTint">@color/white</item>
+        <item name="chipMinHeight">38dp</item>
+    </style>
+
+    <style name="Widget.SmartCooking.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/white</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.SmartCooking.NavIndicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.SmartCooking.NavLabelActive</item>
+    </style>
+
+    <style name="Widget.SmartCooking.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primary_container</item>
+    </style>
+
+    <style name="TextAppearance.SmartCooking.NavLabelActive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="tint">@color/white</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SmartCooking.Fab</item>
+    </style>
+
+    <style name="ShapeAppearance.SmartCooking.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/text_on_primary_soft</item>
+        <item name="titleTextAppearance">@style/TextAppearance.SmartCooking.ToolbarTitle</item>
+    </style>
+
+    <style name="TextAppearance.SmartCooking.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Kiểu chữ dùng chung -->
+    <style name="TextAppearance.SmartCooking.SectionTitle" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Badge" parent="">
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:background">@drawable/bg_badge_gray</item>
+    </style>
+
+    <style name="Widget.SmartCooking.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/primary</item>
+        <item name="boxBackgroundColor">@color/primary_soft</item>
+        <item name="startIconTint">@color/primary</item>
+        <item name="hintTextColor">@color/primary</item>
+    </style>
 </resources>

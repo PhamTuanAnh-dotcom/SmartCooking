@@ -40,7 +40,7 @@
                         android:layout_height="88dp"
                         app:cardBackgroundColor="@color/white"
                         app:cardCornerRadius="44dp"
-                        app:strokeColor="#A7F3D0"
+                        app:strokeColor="@color/primary_container"
                         app:strokeWidth="2dp">
 
                         <ImageView
@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Thành viên • user@gmail.com"
-                    android:textColor="#D0F8CE"
+                    android:textColor="@color/text_on_primary_soft"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton

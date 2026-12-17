@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.smart_cooking.R
 import com.example.smart_cooking.data.local.entity.RecipeEntity
 import com.example.smart_cooking.databinding.ItemRecipeCardBinding
+import com.example.smart_cooking.ui.common.FoodStyle
 
 class RecipeAdapter(
     private val onItemClick: (RecipeEntity) -> Unit,
@@ -38,19 +39,13 @@ class RecipeAdapter(
             binding.tvCategoryBadge.text = recipe.category
             binding.tvTimeBadge.text = "⏱️ ${recipe.prepTimeMinutes + recipe.cookTimeMinutes} phút"
             binding.tvCalorieBadge.text = "🔥 ${recipe.calories} kcal"
-            binding.tvIconEmoji.text = recipe.iconEmoji
+            FoodStyle.bindCover(recipe, binding.cardIcon, binding.ivRecipePhoto, binding.tvIconEmoji, maxPx = 400)
 
-            if (recipe.isAiGenerated) {
-                binding.tvAiGeneratedBadge.visibility = View.VISIBLE
-            } else {
-                binding.tvAiGeneratedBadge.visibility = View.GONE
-            }
+            binding.tvAiGeneratedBadge.visibility = if (recipe.isAiGenerated) View.VISIBLE else View.GONE
 
-            if (recipe.isFavorite) {
-                binding.btnFavorite.setImageResource(R.drawable.ic_star_filled)
-            } else {
-                binding.btnFavorite.setImageResource(R.drawable.ic_star_outline)
-            }
+            binding.btnFavorite.setImageResource(
+                if (recipe.isFavorite) R.drawable.ic_heart else R.drawable.ic_heart_outline
+            )
 
             binding.root.setOnClickListener {
                 onItemClick(recipe)

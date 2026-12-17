@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minh họa tô món ăn: rau, trứng, cà chua, hơi nóng bốc lên -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+
+    <!-- Quầng sáng phía sau -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M45,100 a75,75 0 1,0 150,0 a75,75 0 1,0 -150,0" />
+
+    <!-- Lá trang trí hai bên -->
+    <path
+        android:fillColor="#A3E635"
+        android:pathData="M22,70 C30,44 58,38 72,42 C68,58 50,82 22,70 Z" />
+    <path
+        android:fillColor="#4D7C0F"
+        android:pathData="M24,69 C40,60 52,52 70,43 L71,45 C54,55 41,62 25,71 Z" />
+    <path
+        android:fillColor="#BEF264"
+        android:pathData="M218,58 C212,34 186,26 170,30 C174,46 192,68 218,58 Z" />
+    <path
+        android:fillColor="#4D7C0F"
+        android:pathData="M216,57 C202,48 188,40 172,31 L171,33 C186,42 200,50 215,59 Z" />
+
+    <!-- Hơi nóng -->
+    <path
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M98,58 C90,48 106,40 98,28" />
+    <path
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M121,52 C113,42 129,34 121,20" />
+    <path
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M144,58 C136,48 152,40 144,28" />
+
+    <!-- Bóng đổ -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M62,172 a58,6 0 1,0 116,0 a58,6 0 1,0 -116,0" />
+
+    <!-- Rau xanh trong tô -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M62,98 C60,80 78,70 92,78 C98,64 120,62 128,74 C138,62 162,66 164,82 C176,80 184,90 180,98 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M70,98 C72,88 84,84 92,90 C98,82 110,82 114,92 L114,98 Z" />
+
+    <!-- Cà chua -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M76,92 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    <path
+        android:fillColor="#FCA5A5"
+        android:pathData="M84,86 a4,3 0 1,0 8,0 a4,3 0 1,0 -8,0" />
+    <path
+        android:fillColor="#166534"
+        android:pathData="M86,78 L91,82 L96,78 L94,84 L88,84 Z" />
+
+    <!-- Trứng ốp -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M112,86 C112,74 136,70 146,78 C156,84 152,98 138,98 L118,98 C112,96 110,92 112,86 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M124,87 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M127,84 a3,2 0 1,0 6,0 a3,2 0 1,0 -6,0" />
+
+    <!-- Lát chanh -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M150,96 a14,14 0 0,1 28,0 Z" />
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M154,96 a10,10 0 0,1 20,0 Z" />
+
+    <!-- Thân tô -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,100 L190,100 C190,142 158,166 120,166 C82,166 50,142 50,100 Z" />
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M56,120 L184,120 C178,134 170,144 160,151 L80,151 C70,144 62,134 56,120 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M58,126 L182,126 L178,133 L62,133 Z" />
+
+    <!-- Miệng tô -->
+    <path
+        android:fillColor="#F0FDF4"
+        android:pathData="M46,96 L194,96 A6,6 0 0,1 194,108 L46,108 A6,6 0 0,1 46,96 Z" />
+
+    <!-- Đế tô -->
+    <path
+        android:fillColor="#E3ECE5"
+        android:pathData="M100,165 L140,165 L136,173 L104,173 Z" />
+</vector>

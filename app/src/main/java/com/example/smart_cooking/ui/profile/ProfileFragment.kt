@@ -10,7 +10,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.example.smart_cooking.data.local.database.SmartCookingDatabase
 import com.example.smart_cooking.data.local.entity.RecipeEntity
 import com.example.smart_cooking.data.local.session.SessionManager
@@ -98,7 +98,7 @@ class ProfileFragment : Fragment() {
                 }
             }
         )
-        binding.rvMyRecipes.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvMyRecipes.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvMyRecipes.adapter = adapter
     }
 

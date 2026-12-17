@@ -7,162 +7,242 @@
     android:layout_height="match_parent"
     android:background="@color/background_light">
 
-    <LinearLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:background="@color/background_light"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
 
-        <!-- Search Bar -->
+        <!-- Banner: cuộn đi khi lướt danh sách -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="0dp">
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="18dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:layout_scrollFlags="scroll|enterAlways">
 
-            <EditText
-                android:id="@+id/etSearch"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@android:color/transparent"
-                android:drawableStart="@drawable/ic_search"
-                android:drawablePadding="12dp"
-                android:hint="Tìm món ăn hoặc nguyên liệu (vd: trứng, thịt...)"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:paddingHorizontal="16dp"
-                android:textSize="14sp" />
+                android:layout_height="150dp"
+                android:background="@drawable/bg_hero_banner">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|start"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="130dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_glass"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="🌱 Gợi ý hôm nay"
+                        android:textColor="@color/primary_deep"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Hôm nay nấu gì\nngon nhỉ?"
+                        android:textColor="@color/white"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Tìm theo món hoặc nguyên liệu có sẵn"
+                        android:textColor="@color/text_on_primary_soft"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="150dp"
+                    android:layout_height="115dp"
+                    android:layout_gravity="end|bottom"
+                    android:layout_marginEnd="-6dp"
+                    android:layout_marginBottom="4dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/img_hero_bowl" />
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Category Horizontal Chips Scroll -->
-        <HorizontalScrollView
+        <!-- Ô tìm kiếm + danh mục: luôn hiển thị -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
-            android:paddingHorizontal="12dp"
-            android:paddingBottom="8dp">
+            android:background="@color/background_light"
+            android:orientation="vertical"
+            android:paddingTop="14dp">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupCategory"
-                android:layout_width="wrap_content"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="26dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
+
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:drawableStart="@drawable/ic_search"
+                    android:drawablePadding="12dp"
+                    android:drawableTint="@color/primary"
+                    android:hint="Tìm món ăn, nguyên liệu (trứng, thịt…)"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingHorizontal="18dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:selectionRequired="true">
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="16dp"
+                android:scrollbars="none">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipAll"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupCategory"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="Tất cả" />
+                    app:chipSpacingHorizontal="8dp"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipFavorite"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="❤️ Yêu thích" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="🍽️ Tất cả" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipMain"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Món chính" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFavorite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="❤️ Yêu thích" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipStir"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Món xào" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🍛 Món chính" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipSoup"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Món canh" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipStir"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🥘 Món xào" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipDiet"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ăn kiêng" />
-            </com.google.android.material.chip.ChipGroup>
-        </HorizontalScrollView>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSoup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🍲 Món canh" />
 
-        <!-- Recipe Count Banner -->
-        <TextView
-            android:id="@+id/tvRecipeCount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="4dp"
-            android:text="Danh sách công thức (6)"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDiet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🥗 Ăn kiêng" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
 
-        <!-- Recipe RecyclerView -->
+            <TextView
+                android:id="@+id/tvRecipeCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="18dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="2dp"
+                android:text="Danh sách công thức (6)"
+                android:textAppearance="@style/TextAppearance.SmartCooking.SectionTitle"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvRecipes"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="8dp"
+            android:paddingHorizontal="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="88dp"
             tools:listitem="@layout/item_recipe_card" />
 
-        <!-- Empty State View -->
+        <!-- Trạng thái trống -->
         <LinearLayout
             android:id="@+id/layoutEmpty"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
             android:gravity="center"
             android:orientation="vertical"
-            android:visibility="gone"
-            android:padding="32dp">
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="160dp"
+                android:layout_height="120dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_empty_plate" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔍"
-                android:textSize="48sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Không tìm thấy công thức phù hợp"
+                android:layout_marginTop="12dp"
+                android:text="Chưa có món nào phù hợp"
                 android:textColor="@color/text_dark"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Hãy thử tìm kiếm từ khóa khác hoặc bấm (+) để thêm công thức mới."
-                android:textColor="@color/text_secondary"
                 android:gravity="center"
+                android:text="Thử từ khóa khác hoặc bấm + để thêm công thức của bạn."
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
+    </FrameLayout>
 
-    </LinearLayout>
-
-    <!-- FAB Add Recipe -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddRecipe"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:contentDescription="Thêm công thức mới"
+        android:text="Thêm món"
+        android:textColor="@color/white"
         app:backgroundTint="@color/primary"
-        app:tint="@color/white"
-        app:srcCompat="@drawable/ic_add" />
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

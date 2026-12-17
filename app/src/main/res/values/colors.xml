@@ -1,25 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Xanh lá chủ đạo -->
     <color name="primary">#16A34A</color>
     <color name="primary_variant">#15803D</color>
+    <color name="primary_dark">#166534</color>
+    <color name="primary_deep">#14532D</color>
+    <color name="primary_light">#4ADE80</color>
+    <color name="primary_container">#DCFCE7</color>
+    <color name="primary_soft">#F0FDF4</color>
+    <color name="leaf">#84CC16</color>
+    <color name="mint">#10B981</color>
+
+    <!-- Màu nhấn ấm để làm nổi món ăn -->
     <color name="secondary">#F59E0B</color>
     <color name="secondary_variant">#D97706</color>
+    <color name="secondary_container">#FEF3C7</color>
     <color name="accent_coral">#EF4444</color>
+    <color name="coral_container">#FEE2E2</color>
 
-    <color name="background_light">#F9FAFB</color>
+    <color name="background_light">#F5F9F4</color>
     <color name="surface_card">#FFFFFF</color>
 
-    <color name="text_primary">#111827</color>
-    <color name="text_dark">#111827</color>
-    <color name="text_secondary">#4B5563</color>
-    <color name="text_hint">#9CA3AF</color>
+    <color name="text_primary">#14281D</color>
+    <color name="text_dark">#14281D</color>
+    <color name="text_secondary">#52645A</color>
+    <color name="text_hint">#94A39A</color>
+    <color name="text_on_primary_soft">#D9F99D</color>
 
-    <color name="input_bg">#F3F4F6</color>
-    <color name="input_stroke">#D1D5DB</color>
-    <color name="divider_color">#E5E7EB</color>
+    <color name="input_bg">#F3F7F2</color>
+    <color name="input_stroke">#D5E3D8</color>
+    <color name="divider_color">#E3ECE5</color>
 
     <color name="chip_bg">#DCFCE7</color>
-    <color name="ai_purple">#7C3AED</color>
-    <color name="ai_bg">#F3E8FF</color>
+
+    <!-- Màu nhận diện AI: xanh ngọc, cùng họ với xanh lá -->
+    <color name="ai_purple">#0F766E</color>
+    <color name="ai_bg">#CCFBF1</color>
+
     <color name="white">#FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_12">#1FFFFFFF</color>
+    <color name="black_30">#4D000000</color>
 </resources>

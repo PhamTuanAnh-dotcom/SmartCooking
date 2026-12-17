@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo: mũ đầu bếp với chiếc lá xanh -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M0,48 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0" />
+
+    <!-- Phần phồng của mũ -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,46 C14,46 12,30 24,28 C24,16 40,12 46,20 C52,12 70,14 70,28 C84,28 82,46 74,46 Z" />
+    <path
+        android:fillColor="#E3ECE5"
+        android:pathData="M28,40 C34,44 44,44 48,40 C52,44 62,44 68,40 L74,46 L22,46 Z" />
+
+    <!-- Vành mũ -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,46 L70,46 L68,66 C60,69 36,69 28,66 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M27,56 L69,56 L68,62 L28,62 Z" />
+
+    <!-- Lá -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M60,20 C64,8 78,6 84,8 C84,16 76,28 60,20 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M61,20 C68,16 75,12 83,9 L84,10 C76,14 69,18 62,21 Z" />
+
+    <!-- Viền -->
+    <path
+        android:strokeColor="#14532D"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M22,46 C14,46 12,30 24,28 C24,16 40,12 46,20 C52,12 70,14 70,28 C84,28 82,46 74,46 L70,46 L68,66 C60,69 36,69 28,66 L26,46 Z" />
+
+    <!-- Thìa và dĩa nhỏ -->
+    <path
+        android:fillColor="#14532D"
+        android:pathData="M36,74 L39,74 L39,86 A1.5,1.5 0 0,1 36,86 Z" />
+    <path
+        android:fillColor="#14532D"
+        android:pathData="M34,72 L41,72 L41,76 L34,76 Z" />
+    <path
+        android:fillColor="#14532D"
+        android:pathData="M58,72 a3.5,4.5 0 1,0 7,0 a3.5,4.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#14532D"
+        android:pathData="M60,75 L63,75 L63,86 A1.5,1.5 0 0,1 60,86 Z" />
+</vector>

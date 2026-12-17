@@ -14,7 +14,7 @@
             android:id="@+id/toolbarCookingStep"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/primary"
+            android:background="@drawable/bg_toolbar_gradient"
             app:navigationIcon="@drawable/ic_back"
             app:title="Chế Độ Nấu Từng Bước"
             app:titleTextColor="@color/white" />
@@ -73,7 +73,7 @@
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/chip_bg"
                     app:cardCornerRadius="16dp"
-                    app:strokeColor="#A7F3D0"
+                    app:strokeColor="@color/primary_container"
                     app:strokeWidth="1.5dp">
 
                     <LinearLayout
