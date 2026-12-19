@@ -89,7 +89,7 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
                 isAiGenerated = true
             )
             recipeRepo.insertRecipe(recipe)
-            _statusMessage.value = "✅ Đã lưu công thức '${suggestion.title}' vào Room DB thành công!"
+            _statusMessage.value = "✅ Đã lưu công thức '${suggestion.title}'thành công!"
         }
     }
 
