@@ -163,6 +163,18 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="🥗 Ăn kiêng" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipVegan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🥦 Món chay" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDessert"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🍮 Tráng miệng" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 

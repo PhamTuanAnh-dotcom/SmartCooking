@@ -32,6 +32,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    // Lọc danh sách công thức theo danh mục và từ khóa tìm kiếm
     private fun filterAndSearch(all: List<RecipeEntity>, category: String, query: String) {
         var filtered = all
         if (category == "Yêu thích") {
@@ -49,6 +50,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
         _recipesState.value = filtered
     }
 
+    // Đổi danh mục đang lọc và lọc lại danh sách
     fun setCategory(category: String) {
         selectedCategory.value = category
         viewModelScope.launch {
@@ -58,6 +60,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    // Đổi từ khóa tìm kiếm và lọc lại danh sách
     fun setSearchQuery(query: String) {
         searchQuery.value = query
         viewModelScope.launch {
@@ -67,18 +70,28 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    // Đảo trạng thái yêu thích của công thức
     fun toggleFavorite(recipe: RecipeEntity) {
         viewModelScope.launch {
             repository.toggleFavorite(recipe.id, recipe.isFavorite)
         }
     }
 
+    // Thêm công thức mới vào database
     fun insertRecipe(recipe: RecipeEntity) {
         viewModelScope.launch {
             repository.insertRecipe(recipe)
         }
     }
 
+    // Lưu thay đổi của công thức đã có
+    fun updateRecipe(recipe: RecipeEntity) {
+        viewModelScope.launch {
+            repository.updateRecipe(recipe)
+        }
+    }
+
+    // Xóa công thức
     fun deleteRecipe(recipe: RecipeEntity) {
         viewModelScope.launch {
             repository.deleteRecipe(recipe)

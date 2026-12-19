@@ -21,6 +21,7 @@ class AiSuggestFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: AiSuggestViewModel by viewModels()
 
+    // Tạo giao diện tab Gợi ý AI
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,6 +31,7 @@ class AiSuggestFragment : Fragment() {
         return binding.root
     }
 
+    // Gắn sự kiện và theo dõi dữ liệu sau khi giao diện đã tạo
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -37,6 +39,7 @@ class AiSuggestFragment : Fragment() {
         observeViewModel()
     }
 
+    // Gắn sự kiện cho các nút: mở chatbot, gợi ý món, lưu và chỉnh sửa kết quả
     private fun setupListeners() {
         binding.btnOpenAiChatbot.setOnClickListener {
             val intent = Intent(requireContext(), AiChatbotActivity::class.java)
@@ -75,6 +78,7 @@ class AiSuggestFragment : Fragment() {
         }
     }
 
+    // Theo dõi trạng thái đang tải, kết quả gợi ý và thông báo từ ViewModel
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.isLoading.collectLatest { loading ->
@@ -109,6 +113,7 @@ class AiSuggestFragment : Fragment() {
         }
     }
 
+    // Hiện công thức AI gợi ý lên màn hình
     private fun bindAiResult(s: AiRecipeSuggestion) {
         binding.tvMatchScore.text = "🎯 Khớp ${s.matchPercentage}%"
         binding.tvResultRecipeTitle.text = s.title
@@ -131,6 +136,7 @@ class AiSuggestFragment : Fragment() {
         binding.tvResultHealthTip.text = s.healthTip.replace("\\n", "\n")
     }
 
+    // Giải phóng binding khi giao diện bị hủy
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

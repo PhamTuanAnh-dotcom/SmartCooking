@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var sessionManager: SessionManager
 
+    // Dựng màn hình chính: header, nút đăng nhập và thanh điều hướng giữa các tab
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -77,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Đổi nội dung chính sang tab (fragment) được chọn
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)

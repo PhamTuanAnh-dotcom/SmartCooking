@@ -18,16 +18,20 @@ class GalleryAdapter(
 
     private var items: List<String> = emptyList()
 
+    // Thay danh sách ảnh đang hiển thị
     fun submit(uris: List<String>) {
         items = uris
         notifyDataSetChanged()
     }
 
+    // Tạo ô hiển thị một ảnh
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
         Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_gallery_image, parent, false))
 
+    // Gắn ảnh vào ô ở vị trí tương ứng
     override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(items[position])
 
+    // Số ảnh trong dải ảnh
     override fun getItemCount(): Int = items.size
 
     inner class Holder(view: View) : RecyclerView.ViewHolder(view) {
@@ -35,6 +39,7 @@ class GalleryAdapter(
         private val missing: TextView = view.findViewById(R.id.tvGalleryMissing)
         private val remove: View = view.findViewById(R.id.btnRemoveGalleryImage)
 
+        // Hiện ảnh thu nhỏ, nút xóa (khi được phép) và xử lý khi bấm
         fun bind(uri: String) {
             val bitmap = FoodStyle.decodeScaled(itemView.context, Uri.parse(uri), 320)
             image.setImageBitmap(bitmap)

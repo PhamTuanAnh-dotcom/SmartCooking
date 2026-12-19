@@ -33,6 +33,7 @@ class AiChatbotActivity : AppCompatActivity() {
     private lateinit var recipeRepo: RecipeRepository
     private var focusRecipeId = -1
 
+    // Dựng màn chatbot: danh sách tin nhắn, ô nhập và nút gửi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ai_chatbot)
@@ -84,6 +85,7 @@ class AiChatbotActivity : AppCompatActivity() {
         }
     }
 
+    // Hiện lời chào đầu tiên của đầu bếp AI
     private fun showWelcomeMessage() {
         lifecycleScope.launch {
             val focusRecipe = recipeRepo.getRecipeById(focusRecipeId)
@@ -98,6 +100,7 @@ class AiChatbotActivity : AppCompatActivity() {
         }
     }
 
+    // Gửi câu hỏi cho AI kèm lịch sử chat và món trong app, rồi hiện câu trả lời
     private suspend fun sendToAi(userText: String) {
         val userId = sessionManager.getUserId()
         val appRecipes = recipeRepo.allRecipes.first()
@@ -129,12 +132,14 @@ class AiChatbotActivity : AppCompatActivity() {
         history.add(SmartAiEngine.ChatTurn(isUser = false, text = reply.replyText + recipeContext))
     }
 
+    // Thêm một tin nhắn vào danh sách và cuộn xuống cuối
     private fun addMessage(message: ChatMessage) {
         messages.add(message)
         adapter.notifyItemInserted(messages.lastIndex)
         rvChatMessages.smoothScrollToPosition(messages.lastIndex)
     }
 
+    // Lưu công thức AI đưa ra thành công thức riêng của người dùng
     private fun saveRecipe(message: ChatMessage) {
         val recipe: RecipeEntity = message.recipeToSave ?: return
         if (message.isRecipeSaved) return

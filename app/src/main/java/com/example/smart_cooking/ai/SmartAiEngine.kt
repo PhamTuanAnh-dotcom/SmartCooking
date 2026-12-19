@@ -79,6 +79,7 @@ class SmartAiEngine {
         )
     )
 
+    // Gợi ý công thức từ nguyên liệu: thử Gemini trước, lỗi thì dùng gợi ý offline
     suspend fun generateRecipeSuggestion(
         inputIngredientsStr: String,
         userRequirement: String,
@@ -335,6 +336,7 @@ class SmartAiEngine {
         )
     }
 
+    // Gọi Gemini để tạo công thức; trả null nếu thiếu API key hoặc gọi lỗi
     private suspend fun tryFetchFromGemini(
         ingredients: String,
         requirement: String
@@ -598,6 +600,7 @@ class SmartAiEngine {
      * @param appRecipes công thức trong ứng dụng mà AI được phép gợi ý
      * @param focusRecipe công thức người dùng đang xem (nếu mở chat từ trang chi tiết)
      */
+    // Trả lời tin nhắn chatbot bằng Gemini, lỗi hoặc thiếu mạng thì dùng chatbot offline
     suspend fun chatWithAi(
         userMessage: String,
         history: List<ChatTurn> = emptyList(),
@@ -606,6 +609,7 @@ class SmartAiEngine {
     ): ChatbotReply {
         return withContext(Dispatchers.IO) {
 
+            // Câu trả lời dự phòng từ chatbot offline
             fun offline() = OfflineChatbot.reply(userMessage, appRecipes, focusRecipe)
 
             var conn: HttpURLConnection? = null
@@ -694,11 +698,13 @@ class SmartAiEngine {
         }
     }
 
+    // Tạo một lượt hội thoại theo định dạng của Gemini
     private fun chatContent(role: String, text: String): JSONObject =
         JSONObject()
             .put("role", role)
             .put("parts", JSONArray().put(JSONObject().put("text", text)))
 
+    // Soạn chỉ dẫn hệ thống cho Gemini, kèm danh sách món trong app và món đang xem
     private fun buildChatInstruction(
         appRecipes: List<RecipeEntity>,
         focusRecipe: RecipeEntity?
@@ -729,6 +735,7 @@ class SmartAiEngine {
         }
     }
 
+    // Đọc JSON Gemini trả về thành câu trả lời, chỉ giữ id món có thật trong app
     private fun parseChatReply(rawText: String, allowedIds: Set<Int>): ChatbotReply {
         val cleanText = rawText.trim()
             .removePrefix("```json")
@@ -783,6 +790,7 @@ class SmartAiEngine {
     }
 
     /** Chấp nhận cả chuỗi lẫn mảng chuỗi. */
+    // Đọc một trường chữ trong JSON, chấp nhận cả dạng mảng (nối thành nhiều dòng)
     private fun readText(json: JSONObject, key: String): String {
         val array = json.optJSONArray(key) ?: return json.optString(key).trim()
         return (0 until array.length()).joinToString("\n") { array.optString(it) }.trim()

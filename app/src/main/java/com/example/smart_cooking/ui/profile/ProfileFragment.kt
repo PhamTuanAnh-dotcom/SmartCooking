@@ -44,6 +44,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    // Tạo giao diện tab Tài khoản
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -53,6 +54,7 @@ class ProfileFragment : Fragment() {
         return binding.root
     }
 
+    // Khởi tạo thông tin, danh sách và sự kiện sau khi giao diện đã tạo
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -66,6 +68,7 @@ class ProfileFragment : Fragment() {
         observeMyRecipes()
     }
 
+    // Hiện thông tin người dùng đang đăng nhập
     private fun bindUserInfo() {
         binding.tvProfileFullName.text = sessionManager.getFullName()
         binding.tvProfileRoleEmail.text = "${sessionManager.getRole()} • ${sessionManager.getEmail()}"
@@ -84,6 +87,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    // Dựng lưới công thức của tôi
     private fun setupRecyclerView() {
         adapter = RecipeAdapter(
             onItemClick = { recipe ->
@@ -102,6 +106,7 @@ class ProfileFragment : Fragment() {
         binding.rvMyRecipes.adapter = adapter
     }
 
+    // Gắn sự kiện cho nút đổi ảnh đại diện và nút đăng xuất
     private fun setupListeners() {
         binding.fabChangeAvatar.setOnClickListener {
             // Pick photo from phone gallery
@@ -118,6 +123,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    // Theo dõi và hiện các công thức do tôi đăng
     private fun observeMyRecipes() {
         val currentUserId = sessionManager.getUserId()
         viewLifecycleOwner.lifecycleScope.launch {
@@ -127,6 +133,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    // Giải phóng binding khi giao diện bị hủy
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

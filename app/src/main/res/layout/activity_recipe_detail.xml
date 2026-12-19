@@ -619,6 +619,16 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Sửa: chỉ tác giả thấy -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetailEdit"
+                style="@style/Widget.SmartCooking.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="20dp"
+                android:text="✏️ Sửa công thức"
+                android:visibility="gone" />
+
             <!-- Yêu thích / xóa -->
             <LinearLayout
                 android:layout_width="match_parent"

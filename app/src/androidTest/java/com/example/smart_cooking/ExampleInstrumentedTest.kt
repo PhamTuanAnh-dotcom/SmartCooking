@@ -15,6 +15,7 @@ import org.junit.Assert.*
  */
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
+    // Kiểm tra package name của app khi chạy trên máy (test mẫu của Android Studio)
     @Test
     fun useAppContext() {
         // Context of the app under test.

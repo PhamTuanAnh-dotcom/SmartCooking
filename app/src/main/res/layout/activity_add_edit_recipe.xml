@@ -52,45 +52,99 @@
                     android:padding="16dp"
                     android:gravity="center">
 
-                    <com.google.android.material.card.MaterialCardView
+                    <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="140dp"
-                        app:cardBackgroundColor="@color/chip_bg"
-                        app:cardCornerRadius="12dp"
+                        android:layout_height="wrap_content"
+                        android:text="📷 Ảnh bìa món ăn"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Ảnh bìa: chạm để chọn ảnh, chưa có ảnh thì hiện icon -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardCoverPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="10dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
                         app:strokeWidth="0dp">
 
-                        <ImageView
-                            android:id="@+id/ivAddRecipePhoto"
+                        <FrameLayout
+                            android:id="@+id/frameCoverTile"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:scaleType="centerCrop"
-                            android:contentDescription="Ảnh xem trước"
-                            android:visibility="gone" />
+                            android:background="@drawable/bg_tile_green">
 
-                        <TextView
-                            android:id="@+id/tvSelectedEmojiDisplay"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:text="🍳"
-                            android:textSize="54sp" />
+                            <LinearLayout
+                                android:id="@+id/layoutCoverEmpty"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvSelectedEmojiDisplay"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🍳"
+                                    android:textSize="58sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:background="@drawable/bg_badge_glass"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="5dp"
+                                    android:text="Chạm để chọn ảnh bìa"
+                                    android:textColor="@color/white"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/ivAddRecipePhoto"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Ảnh bìa món ăn"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/btnRemoveCoverPhoto"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:layout_gravity="top|end"
+                                android:layout_margin="10dp"
+                                android:background="@drawable/bg_circle_white"
+                                android:contentDescription="Bỏ ảnh bìa"
+                                android:gravity="center"
+                                android:text="✕"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </FrameLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPickRecipePhoto"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SmartCooking.Button.Tonal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="📷 Chọn Ảnh Món Ăn Từ Thư Viện"
-                        android:textColor="@color/primary"
-                        app:strokeColor="@color/primary" />
+                        android:text="📷 Chọn ảnh bìa" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Hoặc chọn Icon biểu tượng có sẵn:"
+                        android:text="Chưa có ảnh? Chọn icon hiển thị thay thế:"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -110,56 +164,56 @@
                             app:selectionRequired="true">
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:checked="true"
                                 android:text="🍳 Trứng" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍲 Lẩu/Canh" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🥩 Thịt Bò/Lợn" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🥗 Salad/Rau" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍚 Cơm/Xôi" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍤 Hải sản" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍜 Phở/Mì" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍕 Pizza/Bánh" />
 
                             <com.google.android.material.chip.Chip
-                                style="@style/Widget.Material3.Chip.Filter"
+                                style="@style/Widget.SmartCooking.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🍰 Tráng miệng" />
@@ -445,7 +499,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="20dp"
-                android:text="💾 Lưu Công Thức Vào Room DB"
+                android:text="💾 Đăng công thức"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/primary"

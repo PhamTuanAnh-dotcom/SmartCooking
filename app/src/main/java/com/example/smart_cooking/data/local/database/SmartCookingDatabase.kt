@@ -12,24 +12,28 @@ import com.example.smart_cooking.data.local.entity.*
 @Database(
     entities = [
         RecipeEntity::class,
-        ShoppingItemEntity::class,
         AiEvaluationLogEntity::class,
         UserEntity::class,
         CommentEntity::class,
         MealPlanEntity::class,
         LikeEntity::class
     ],
-    version = 5,
+    version = 7,
     exportSchema = false
 )
 abstract class SmartCookingDatabase : RoomDatabase() {
 
+    // Truy cập bảng công thức
     abstract fun recipeDao(): RecipeDao
-    abstract fun shoppingDao(): ShoppingDao
+    // Truy cập bảng nhật ký đánh giá AI
     abstract fun aiEvaluationDao(): AiEvaluationDao
+    // Truy cập bảng người dùng
     abstract fun userDao(): UserDao
+    // Truy cập bảng bình luận
     abstract fun commentDao(): CommentDao
+    // Truy cập bảng kế hoạch bữa ăn
     abstract fun mealPlanDao(): MealPlanDao
+    // Truy cập bảng lượt thích
     abstract fun likeDao(): LikeDao
 
     companion object {
@@ -38,6 +42,7 @@ abstract class SmartCookingDatabase : RoomDatabase() {
 
         // Thêm ảnh phụ và video cho công thức, giữ nguyên dữ liệu cũ
         val MIGRATION_4_5 = object : Migration(4, 5) {
+            // Nâng cấp 4 -> 5: thêm cột ảnh phụ, video và link video
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE recipes ADD COLUMN galleryImages TEXT NOT NULL DEFAULT ''")
                 db.execSQL("ALTER TABLE recipes ADD COLUMN videoUri TEXT NOT NULL DEFAULT ''")
@@ -45,6 +50,24 @@ abstract class SmartCookingDatabase : RoomDatabase() {
             }
         }
 
+        // Nạp thêm bộ công thức mẫu cho máy đã cài từ trước
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            // Nâng cấp 5 -> 6: nạp bộ món mẫu và gắn ảnh
+            override fun migrate(db: SupportSQLiteDatabase) {
+                SeedRecipes.insertAll(db)
+                SeedRecipes.attachPhotos(db)
+            }
+        }
+
+        // Bỏ tính năng mua sắm: xóa bảng danh sách mua sắm không còn dùng
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            // Nâng cấp 6 -> 7: xóa bảng shopping_items
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS shopping_items")
+            }
+        }
+
+        // Lấy database dùng chung cho cả app, tạo lần đầu nếu chưa có
         fun getDatabase(context: Context): SmartCookingDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -52,9 +75,10 @@ abstract class SmartCookingDatabase : RoomDatabase() {
                     SmartCookingDatabase::class.java,
                     "smart_cooking_db"
                 )
-                    .addMigrations(MIGRATION_4_5)
+                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                     .fallbackToDestructiveMigration()
                     .addCallback(object : RoomDatabase.Callback() {
+                        // Chạy một lần khi database vừa được tạo: nạp dữ liệu mẫu
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
                             seedInitialData(db)
@@ -66,6 +90,7 @@ abstract class SmartCookingDatabase : RoomDatabase() {
             }
         }
 
+        // Nạp tài khoản demo, công thức và bình luận mẫu ban đầu
         private fun seedInitialData(db: SupportSQLiteDatabase) {
             val now = System.currentTimeMillis()
             db.beginTransaction()
@@ -121,6 +146,10 @@ abstract class SmartCookingDatabase : RoomDatabase() {
                     '${r4Ingredients.replace("'", "''")}', '${r4Instructions.replace("'", "''")}',
                     '🥗', '', 2, 'Nguyễn Văn Đầu Bếp', '🥗', 1, 12, 0, 0, $now)
                 """.trimIndent())
+
+                // Bộ công thức mẫu, cũ hơn 4 món đầu một chút
+                SeedRecipes.insertAll(db, now - 60_000L)
+                SeedRecipes.attachPhotos(db)
 
                 // Seed Initial Comments
                 db.execSQL("""

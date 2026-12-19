@@ -16,6 +16,7 @@ import java.util.Locale
 
 class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHolder>(DiffCallback) {
 
+    // Tạo ô hiển thị một bình luận
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CommentViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(
             R.layout.item_comment,
@@ -25,6 +26,7 @@ class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHold
         return CommentViewHolder(view)
     }
 
+    // Gắn bình luận vào ô ở vị trí tương ứng
     override fun onBindViewHolder(holder: CommentViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
@@ -36,6 +38,7 @@ class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHold
         private val tvCommentTime: TextView = itemView.findViewById(R.id.tvCommentTime)
         private val tvCommentStars: TextView = itemView.findViewById(R.id.tvCommentStars)
 
+        // Hiện tên, chữ cái đại diện, số sao, nội dung và thời gian bình luận
         fun bind(comment: CommentEntity) {
             tvCommentUserName.text = comment.userName
             tvCommentText.text = comment.commentText
@@ -47,6 +50,7 @@ class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHold
             tvCommentTime.text = timeAgo(comment.createdAt)
         }
 
+        // Đổi thời điểm bình luận thành dạng "x phút trước"
         private fun timeAgo(createdAt: Long): String {
             val diff = System.currentTimeMillis() - createdAt
             return when {
@@ -61,10 +65,12 @@ class CommentAdapter : ListAdapter<CommentEntity, CommentAdapter.CommentViewHold
 
     companion object {
         private val DiffCallback = object : DiffUtil.ItemCallback<CommentEntity>() {
+            // So sánh hai bình luận có phải cùng một bình luận không
             override fun areItemsTheSame(oldItem: CommentEntity, newItem: CommentEntity): Boolean {
                 return oldItem.id == newItem.id
             }
 
+            // So sánh nội dung hai bình luận để biết có cần vẽ lại ô không
             override fun areContentsTheSame(oldItem: CommentEntity, newItem: CommentEntity): Boolean {
                 return oldItem == newItem
             }
