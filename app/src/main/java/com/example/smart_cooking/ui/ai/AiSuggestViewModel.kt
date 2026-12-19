@@ -35,6 +35,7 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
         aiLogRepo = AiEvaluationRepository(db.aiEvaluationDao())
     }
 
+    // Gọi AI gợi ý công thức từ nguyên liệu và lưu kết quả vào nhật ký đánh giá
     fun generateAiSuggestion(inputIngredients: String, requirement: String) {
         if (inputIngredients.isBlank()) {
             _statusMessage.value = "Vui lòng chọn hoặc nhập nguyên liệu sẵn có!"
@@ -64,10 +65,12 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    // Thay kết quả gợi ý hiện tại bằng bản người dùng đã chỉnh sửa
     fun updateCurrentAiResult(updated: AiRecipeSuggestion) {
         _aiResult.value = updated
     }
 
+    // Lưu công thức AI gợi ý vào danh sách công thức
     fun saveAiRecipeToDatabase(suggestion: AiRecipeSuggestion) {
         viewModelScope.launch {
             val recipe = RecipeEntity(
@@ -90,6 +93,7 @@ class AiSuggestViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    // Xóa thông báo trạng thái sau khi đã hiển thị
     fun clearStatusMessage() {
         _statusMessage.value = null
     }

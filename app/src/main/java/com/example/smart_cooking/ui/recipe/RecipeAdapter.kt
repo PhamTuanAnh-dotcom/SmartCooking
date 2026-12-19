@@ -16,6 +16,7 @@ class RecipeAdapter(
     private val onFavoriteClick: (RecipeEntity) -> Unit
 ) : ListAdapter<RecipeEntity, RecipeAdapter.RecipeViewHolder>(DiffCallback) {
 
+    // Tạo thẻ hiển thị một công thức
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecipeViewHolder {
         val binding = ItemRecipeCardBinding.inflate(
             LayoutInflater.from(parent.context),
@@ -25,6 +26,7 @@ class RecipeAdapter(
         return RecipeViewHolder(binding)
     }
 
+    // Gắn công thức vào thẻ ở vị trí tương ứng
     override fun onBindViewHolder(holder: RecipeViewHolder, position: Int) {
         val item = getItem(position)
         holder.bind(item)
@@ -33,6 +35,7 @@ class RecipeAdapter(
     inner class RecipeViewHolder(private val binding: ItemRecipeCardBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
+        // Hiện ảnh, tên, danh mục, thời gian, calo và nút yêu thích của món
         fun bind(recipe: RecipeEntity) {
             binding.tvRecipeTitle.text = recipe.title
             binding.tvRecipeDescription.text = recipe.description
@@ -59,10 +62,12 @@ class RecipeAdapter(
 
     companion object {
         private val DiffCallback = object : DiffUtil.ItemCallback<RecipeEntity>() {
+            // So sánh hai công thức có phải cùng một món không
             override fun areItemsTheSame(oldItem: RecipeEntity, newItem: RecipeEntity): Boolean {
                 return oldItem.id == newItem.id
             }
 
+            // So sánh nội dung hai công thức để biết có cần vẽ lại thẻ không
             override fun areContentsTheSame(oldItem: RecipeEntity, newItem: RecipeEntity): Boolean {
                 return oldItem == newItem
             }

@@ -48,6 +48,7 @@ class AiEvaluationViewModel(application: Application) : AndroidViewModel(applica
         }
     }
 
+    // Chạy lần lượt các tình huống kiểm thử AI và ghi kết quả vào nhật ký
     fun runLiveBenchmarkSuite() {
         viewModelScope.launch {
             _isRunningBenchmark.value = true
@@ -78,6 +79,7 @@ class AiEvaluationViewModel(application: Application) : AndroidViewModel(applica
         }
     }
 
+    // Xóa toàn bộ nhật ký đánh giá AI
     fun clearAllLogs() {
         viewModelScope.launch {
             repository.clearLogs()

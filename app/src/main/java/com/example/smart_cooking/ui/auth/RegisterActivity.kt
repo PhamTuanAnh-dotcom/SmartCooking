@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
+    // Dựng màn đăng ký: kiểm tra dữ liệu nhập và tạo tài khoản mới
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)

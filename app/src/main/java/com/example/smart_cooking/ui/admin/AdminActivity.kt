@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 
 class AdminActivity : AppCompatActivity() {
 
+    // Mở trang quản trị: hiện danh sách người dùng, cho khóa hoặc mở khóa tài khoản
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_admin)

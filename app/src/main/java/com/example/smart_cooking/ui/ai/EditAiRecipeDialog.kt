@@ -12,6 +12,7 @@ class EditAiRecipeDialog(
     private val onConfirmEdit: (AiRecipeSuggestion) -> Unit
 ) {
 
+    // Mở hộp thoại cho người dùng chỉnh sửa công thức AI gợi ý trước khi lưu
     fun show() {
         val binding = DialogEditAiRecipeBinding.inflate(LayoutInflater.from(context))
 

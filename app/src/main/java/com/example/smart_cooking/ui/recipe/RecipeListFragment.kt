@@ -23,6 +23,7 @@ class RecipeListFragment : Fragment() {
     private val viewModel: RecipeViewModel by viewModels()
     private lateinit var adapter: RecipeAdapter
 
+    // Tạo giao diện tab Khám phá
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -32,6 +33,7 @@ class RecipeListFragment : Fragment() {
         return binding.root
     }
 
+    // Khởi tạo danh sách, bộ lọc, tìm kiếm và nút thêm món
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -42,6 +44,7 @@ class RecipeListFragment : Fragment() {
         observeData()
     }
 
+    // Dựng lưới công thức 2 cột và xử lý bấm vào món, nút yêu thích
     private fun setupRecyclerView() {
         adapter = RecipeAdapter(
             onItemClick = { recipe ->
@@ -58,6 +61,7 @@ class RecipeListFragment : Fragment() {
         binding.rvRecipes.adapter = adapter
     }
 
+    // Lọc danh sách khi chọn danh mục
     private fun setupCategoryChips() {
         binding.chipGroupCategory.setOnCheckedStateChangeListener { _, checkedIds ->
             val checkedId = checkedIds.firstOrNull() ?: R.id.chipAll
@@ -67,22 +71,29 @@ class RecipeListFragment : Fragment() {
                 R.id.chipStir -> "Món xào"
                 R.id.chipSoup -> "Món canh"
                 R.id.chipDiet -> "Ăn kiêng"
+                R.id.chipVegan -> "Món chay"
+                R.id.chipDessert -> "Tráng miệng"
                 else -> "Tất cả"
             }
             viewModel.setCategory(category)
         }
     }
 
+    // Tìm kiếm khi người dùng gõ từ khóa
     private fun setupSearch() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
+            // Không dùng: bắt buộc khai báo của TextWatcher
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            // Gửi từ khóa mới cho ViewModel để lọc lại
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 viewModel.setSearchQuery(s?.toString() ?: "")
             }
+            // Không dùng: bắt buộc khai báo của TextWatcher
             override fun afterTextChanged(s: Editable?) {}
         })
     }
 
+    // Mở màn thêm công thức khi bấm nút "Thêm món"
     private fun setupFab() {
         binding.fabAddRecipe.setOnClickListener {
             val intent = Intent(requireContext(), AddEditRecipeActivity::class.java)
@@ -90,6 +101,7 @@ class RecipeListFragment : Fragment() {
         }
     }
 
+    // Theo dõi danh sách đã lọc: hiện số món hoặc màn trống
     private fun observeData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.recipes.collectLatest { list ->
@@ -106,6 +118,7 @@ class RecipeListFragment : Fragment() {
         }
     }
 
+    // Giải phóng binding khi giao diện bị hủy
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

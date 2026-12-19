@@ -1,11 +1,16 @@
 package com.example.smart_cooking.ui.recipe
 
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.ImageView
+import android.widget.MediaController
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -22,6 +27,8 @@ import com.example.smart_cooking.data.local.session.SessionManager
 import com.example.smart_cooking.data.repository.CommentRepository
 import com.example.smart_cooking.databinding.ActivityRecipeDetailBinding
 import com.example.smart_cooking.ui.common.FoodStyle
+import com.example.smart_cooking.ui.common.GalleryAdapter
+import com.example.smart_cooking.ui.common.RecipeMedia
 import com.example.smart_cooking.ui.ai.AiChatbotActivity
 import com.example.smart_cooking.ui.community.CommentAdapter
 import com.example.smart_cooking.ui.cooking.CookingStepActivity
@@ -36,8 +43,11 @@ class RecipeDetailActivity : AppCompatActivity() {
     private var currentRecipe: RecipeEntity? = null
     private var recipeId: Int = -1
     private var portionMultiplier = 1
+    // Quay lại từ màn Sửa thì nạp lại để hiện nội dung mới
+    private var reloadOnResume = false
     private lateinit var commentRepo: CommentRepository
 
+    // Dựng trang chi tiết món: nạp dữ liệu, nút bấm và bình luận
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRecipeDetailBinding.inflate(layoutInflater)
@@ -64,7 +74,19 @@ class RecipeDetailActivity : AppCompatActivity() {
         setupComments()
     }
 
+    // Quay lại từ màn Sửa thì nạp lại công thức để hiện nội dung mới
+    override fun onResume() {
+        super.onResume()
+        if (reloadOnResume) {
+            reloadOnResume = false
+            portionMultiplier = 1
+            binding.tvPortionScale.text = "Khẩu phần x1 (2 người)"
+            loadRecipeData()
+        }
+    }
+
     /** Bình luận dùng chung bảng với tab Cộng đồng nên hai nơi luôn khớp nhau. */
+    // Hiện danh sách bình luận, điểm trung bình và xử lý gửi bình luận mới
     private fun setupComments() {
         val commentAdapter = CommentAdapter()
         binding.rvDetailComments.layoutManager = LinearLayoutManager(this)
@@ -119,6 +141,7 @@ class RecipeDetailActivity : AppCompatActivity() {
      * thanh tiêu đề cao thêm phần thanh trạng thái, nội dung chừa chỗ cho bàn phím
      * và thanh điều hướng để ô bình luận không bị che.
      */
+    // Chừa chỗ cho thanh trạng thái, thanh điều hướng và bàn phím
     private fun applyWindowInsets() {
         val toolbarHeight = TypedValue().let {
             theme.resolveAttribute(androidx.appcompat.R.attr.actionBarSize, it, true)
@@ -150,12 +173,14 @@ class RecipeDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Ẩn bàn phím
     private fun hideKeyboard() {
         val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(binding.etNewComment.windowToken, 0)
         binding.etNewComment.clearFocus()
     }
 
+    // Đọc công thức từ database rồi hiển thị
     private fun loadRecipeData() {
         lifecycleScope.launch {
             val db = SmartCookingDatabase.getDatabase(applicationContext)
@@ -170,6 +195,7 @@ class RecipeDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Hiện toàn bộ thông tin món; nút Sửa/Xóa theo quyền người dùng
     private fun bindRecipe(recipe: RecipeEntity) {
         val currentUserId = sessionManager.getUserId()
         val isUserAdmin = sessionManager.getRole() == "ADMIN"
@@ -186,8 +212,13 @@ class RecipeDetailActivity : AppCompatActivity() {
 
         // Ảnh bìa: ảnh từ thư viện nếu có, không thì emoji trên nền màu theo danh mục
         FoodStyle.bindCover(recipe, binding.heroCover, binding.ivDetailPhoto, binding.tvDetailEmoji, maxPx = 1080)
+        bindMedia(recipe)
 
         updateFavoriteButton(recipe.isFavorite)
+
+        // Chỉ tác giả được sửa; admin chỉ được xóa
+        binding.btnDetailEdit.visibility =
+            if (recipe.authorId == currentUserId) View.VISIBLE else View.GONE
 
         // Deletion Restriction: Show delete button ONLY if recipe author is current user OR user is Admin!
         if (recipe.authorId == currentUserId || isUserAdmin) {
@@ -197,6 +228,96 @@ class RecipeDetailActivity : AppCompatActivity() {
         }
     }
 
+    /** Ảnh phụ, video trong máy và link video. Thẻ chỉ hiện khi món có ít nhất một thứ. */
+    // Hiện ảnh phụ, video trong máy và link video của món
+    private fun bindMedia(recipe: RecipeEntity) {
+        val gallery = RecipeMedia.parseGallery(recipe.galleryImages)
+        val hasLocalVideo = recipe.videoUri.isNotBlank()
+        val hasLink = recipe.videoUrl.isNotBlank()
+
+        binding.cardDetailMedia.visibility =
+            if (gallery.isNotEmpty() || hasLocalVideo || hasLink) View.VISIBLE else View.GONE
+        binding.tvMediaHeader.text = when {
+            gallery.isEmpty() -> "Video hướng dẫn"
+            !hasLocalVideo && !hasLink -> "Ảnh món ăn (${gallery.size})"
+            else -> "Ảnh & video"
+        }
+
+        // Dải ảnh: bấm để xem toàn màn hình
+        binding.rvDetailGallery.visibility = if (gallery.isNotEmpty()) View.VISIBLE else View.GONE
+        if (gallery.isNotEmpty()) {
+            binding.rvDetailGallery.adapter = GalleryAdapter(
+                removable = false,
+                onClick = { position -> showImageFullScreen(gallery[position]) }
+            ).also { it.submit(gallery) }
+        }
+
+        // Link ngoài: mở bằng YouTube hoặc trình duyệt
+        binding.btnOpenVideoLink.visibility = if (hasLink) View.VISIBLE else View.GONE
+        binding.btnOpenVideoLink.setOnClickListener {
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(recipe.videoUrl))) }
+                .onFailure { Toast.makeText(this, "Không mở được link video", Toast.LENGTH_SHORT).show() }
+        }
+
+        binding.cardVideo.visibility = if (hasLocalVideo) View.VISIBLE else View.GONE
+        if (hasLocalVideo) setupVideo(Uri.parse(recipe.videoUri))
+    }
+
+    // Chuẩn bị khung phát video: ảnh xem trước, nút phát, báo lỗi
+    private fun setupVideo(uri: Uri) {
+        binding.tvVideoError.visibility = View.GONE
+        binding.btnPlayVideo.visibility = View.VISIBLE
+        val video = binding.vvRecipeVideo
+        val controller = MediaController(this).apply { setAnchorView(binding.cardVideo) }
+        video.setMediaController(controller)
+        video.setVideoURI(uri)
+        video.setOnPreparedListener { player ->
+            player.isLooping = false
+            // Hiện khung hình đầu làm ảnh xem trước
+            if (!video.isPlaying) video.seekTo(1)
+        }
+        video.setOnCompletionListener { binding.btnPlayVideo.visibility = View.VISIBLE }
+        video.setOnErrorListener { _, _, _ ->
+            binding.btnPlayVideo.visibility = View.GONE
+            binding.tvVideoError.visibility = View.VISIBLE
+            true
+        }
+        binding.btnPlayVideo.setOnClickListener {
+            binding.btnPlayVideo.visibility = View.GONE
+            video.start()
+            controller.show()
+        }
+    }
+
+    // Mở ảnh toàn màn hình, chạm để đóng
+    private fun showImageFullScreen(uri: String) {
+        val bitmap = FoodStyle.decodeScaled(this, Uri.parse(uri), 1600)
+        if (bitmap == null) {
+            Toast.makeText(this, "Không mở được ảnh, có thể ảnh đã bị xóa khỏi máy", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val image = ImageView(this).apply {
+            setImageBitmap(bitmap)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(Color.BLACK)
+            contentDescription = "Ảnh món ăn"
+            setOnClickListener { dialog.dismiss() }
+        }
+        dialog.setContentView(image)
+        dialog.show()
+    }
+
+    // Tạm dừng video khi rời màn hình
+    override fun onPause() {
+        super.onPause()
+        if (binding.vvRecipeVideo.isPlaying) {
+            binding.vvRecipeVideo.pause()
+            binding.btnPlayVideo.visibility = View.VISIBLE
+        }
+    }
+
+    // Đổi chữ nút yêu thích theo trạng thái
     private fun updateFavoriteButton(isFav: Boolean) {
         if (isFav) {
             binding.btnDetailFavorite.text = "❤️ Đã yêu thích"
@@ -205,7 +326,16 @@ class RecipeDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Gắn sự kiện cho các nút: sửa, hỏi AI, chế độ nấu, khẩu phần, yêu thích, xóa
     private fun setupButtons() {
+        binding.btnDetailEdit.setOnClickListener {
+            reloadOnResume = true
+            startActivity(
+                Intent(this, AddEditRecipeActivity::class.java)
+                    .putExtra(AddEditRecipeActivity.EXTRA_RECIPE_ID, recipeId)
+            )
+        }
+
         binding.btnAskAi.setOnClickListener {
             startActivity(Intent(this, AiChatbotActivity::class.java).putExtra("RECIPE_ID", recipeId))
         }

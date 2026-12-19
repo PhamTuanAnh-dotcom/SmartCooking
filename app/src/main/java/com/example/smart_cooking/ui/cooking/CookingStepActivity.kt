@@ -30,6 +30,7 @@ class CookingStepActivity : AppCompatActivity() {
     private lateinit var btnPrevStep: MaterialButton
     private lateinit var btnNextStep: MaterialButton
 
+    // Dựng chế độ nấu: tách công thức thành từng bước, nút chuyển bước và hẹn giờ
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cooking_step)
@@ -100,6 +101,7 @@ class CookingStepActivity : AppCompatActivity() {
         }
     }
 
+    // Hiện bước nấu hiện tại và tiến độ
     private fun bindCurrentStep() {
         tvStepProgress.text = "Bước ${currentStepIndex + 1} / ${stepsList.size}"
         tvStepInstruction.text = stepsList[currentStepIndex].replace("\\n", "\n")
@@ -112,13 +114,16 @@ class CookingStepActivity : AppCompatActivity() {
         }
     }
 
+    // Bắt đầu đếm ngược hẹn giờ
     private fun startTimer() {
         countDownTimer = object : CountDownTimer(timerLeftMillis, 1000) {
+            // Cập nhật thời gian còn lại mỗi giây
             override fun onTick(millisUntilFinished: Long) {
                 timerLeftMillis = millisUntilFinished
                 updateTimerText()
             }
 
+            // Báo khi hết giờ
             override fun onFinish() {
                 isTimerRunning = false
                 btnStartTimer.text = "▶️ Bắt Đầu"
@@ -131,12 +136,14 @@ class CookingStepActivity : AppCompatActivity() {
         btnStartTimer.text = "⏸️ Tạm Dừng"
     }
 
+    // Tạm dừng hẹn giờ
     private fun pauseTimer() {
         countDownTimer?.cancel()
         isTimerRunning = false
         btnStartTimer.text = "▶️ Bắt Đầu"
     }
 
+    // Đặt lại hẹn giờ về thời gian ban đầu
     private fun resetTimer() {
         countDownTimer?.cancel()
         isTimerRunning = false
@@ -145,12 +152,14 @@ class CookingStepActivity : AppCompatActivity() {
         btnStartTimer.text = "▶️ Bắt Đầu"
     }
 
+    // Hiện thời gian còn lại dạng phút:giây
     private fun updateTimerText() {
         val minutes = (timerLeftMillis / 1000) / 60
         val seconds = (timerLeftMillis / 1000) % 60
         tvTimerDisplay.text = String.format(Locale.US, "%02d:%02d", minutes, seconds)
     }
 
+    // Hủy hẹn giờ khi đóng màn hình
     override fun onDestroy() {
         super.onDestroy()
         countDownTimer?.cancel()

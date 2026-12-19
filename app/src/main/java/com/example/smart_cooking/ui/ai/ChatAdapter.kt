@@ -30,6 +30,7 @@ class ChatAdapter(
     private val onOpenRecipeClick: (RecipeEntity) -> Unit
 ) : RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
 
+    // Tạo ô hiển thị một tin nhắn
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(
             R.layout.item_chat_message,
@@ -39,10 +40,12 @@ class ChatAdapter(
         return ChatViewHolder(view)
     }
 
+    // Gắn tin nhắn vào ô ở vị trí tương ứng
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
         holder.bind(messages[position])
     }
 
+    // Số tin nhắn trong khung chat
     override fun getItemCount(): Int = messages.size
 
     inner class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -53,6 +56,7 @@ class ChatAdapter(
         private val layoutSuggestedRecipes: LinearLayout = itemView.findViewById(R.id.layoutSuggestedRecipes)
         private val ivBotAvatar: ImageView = itemView.findViewById(R.id.ivBotAvatar)
 
+        // Vẽ bong bóng chat theo người gửi, kèm nút lưu công thức và các món gợi ý
         fun bind(msg: ChatMessage) {
             tvChatMessageText.text = msg.text
             val context = itemView.context

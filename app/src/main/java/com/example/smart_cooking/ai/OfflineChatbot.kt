@@ -3,10 +3,7 @@ package com.example.smart_cooking.ai
 import com.example.smart_cooking.data.local.entity.RecipeEntity
 import java.text.Normalizer
 
-/**
- * Chatbot khi không gọi được Gemini: nhận diện từ khóa rồi tra trong các công thức
- * đã đọc từ SQLite. Không hiểu câu hỏi tự do như AI online.
- */
+//d
 object OfflineChatbot {
 
     private const val PREFIX = "📴 Chế độ offline\n"
@@ -47,16 +44,20 @@ object OfflineChatbot {
         val plain = normalized == stripAccents(normalized)
         val text = normalized
 
+        // Chuẩn hóa một chuỗi theo cùng kiểu với câu hỏi (bỏ dấu nếu câu hỏi gõ không dấu)
         fun fold(value: String): String = normalize(value).let { if (plain) stripAccents(it) else it }
 
+        // Kiểm tra câu hỏi có chứa một trong các cụm từ cho trước không
         // fold() đệm khoảng trắng hai đầu nên chỉ khớp trọn từ
         fun has(vararg phrases: String): Boolean =
             phrases.map(::fold).any { it.isNotBlank() && text.contains(it) }
 
+        // Kiểm tra một từ có phải từ bỏ qua khi tìm nguyên liệu không (số, đơn vị, từ nối)
         fun ignored(word: String): Boolean =
             word.all { it.isDigit() } || word in (if (plain) PLAIN_IGNORED else ACCENTED_IGNORED)
     }
 
+    // Trả lời câu hỏi khi không gọi được Gemini, dựa trên luật và công thức có sẵn
     fun reply(
         message: String,
         recipes: List<RecipeEntity>,
@@ -115,6 +116,7 @@ object OfflineChatbot {
     }
 
     /** Trả về null nếu câu hỏi không hỏi chi tiết về món. */
+    // Trả lời câu hỏi về chi tiết món đang xem (nguyên liệu, cách nấu, thời gian, calo…)
     private fun describe(query: Query, recipe: RecipeEntity): SmartAiEngine.ChatbotReply? {
         val title = recipe.title
         return when {
@@ -136,12 +138,14 @@ object OfflineChatbot {
         }
     }
 
+    // Trả lời dạng danh sách món, hoặc câu báo không tìm thấy nếu rỗng
     private fun list(
         header: String,
         emptyMessage: String,
         found: List<RecipeEntity>
     ) = if (found.isEmpty()) answer(emptyMessage) else answer(header, found)
 
+    // Đóng gói câu trả lời offline kèm tối đa 3 món gợi ý
     private fun answer(
         text: String,
         suggested: List<RecipeEntity> = emptyList()
@@ -151,6 +155,7 @@ object OfflineChatbot {
     )
 
     /** Chữ thường, bỏ dấu câu, đệm khoảng trắng hai đầu để so khớp trọn từ. */
+    // Chuẩn hóa chuỗi: chữ thường, bỏ dấu câu, đệm khoảng trắng hai đầu
     private fun normalize(value: String): String {
         val words = Normalizer.normalize(value, Normalizer.Form.NFC)
             .lowercase()
@@ -160,6 +165,7 @@ object OfflineChatbot {
     }
 
     /** "Trứng Cà Chua" -> "Trung Ca Chua", "đ" -> "d". */
+    // Bỏ dấu tiếng Việt (kể cả đ -> d)
     private fun stripAccents(value: String): String =
         Normalizer.normalize(value, Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "")
@@ -167,10 +173,12 @@ object OfflineChatbot {
             .replace('Đ', 'D')
 
     // "Canh Trứng Cà Chua (Canh Mây)" -> "canh trứng cà chua"
+    // Rút gọn tên món để so khớp (bỏ phần trong ngoặc)
     private fun shortTitle(recipe: RecipeEntity): String =
         normalize(recipe.title.substringBefore("(")).trim()
 
     // Các từ liền nhau không phải từ đệm được ghép thành một cụm, ví dụ "cà chua"
+    // Tách câu hỏi thành các từ khóa nguyên liệu
     private fun keywords(query: Query): List<String> {
         val result = mutableListOf<String>()
         val current = mutableListOf<String>()
@@ -189,6 +197,7 @@ object OfflineChatbot {
      * Số từ của cụm có mặt trong nội dung. Cụm không khớp nguyên vẹn thì tách thành
      * các cụm con, ưu tiên cụm dài: "trứng cà chua" -> "trứng" + "cà chua".
      */
+    // Đếm số từ của từ khóa khớp với nội dung món (khớp cụm dài nhất trước)
     private fun matchedWords(keyword: String, content: String): Int {
         val words = keyword.split(" ")
         var matched = 0
@@ -207,5 +216,6 @@ object OfflineChatbot {
         return matched
     }
 
+    // Đổi ký tự "
     private fun lines(value: String): String = value.replace("\\n", "\n")
 }

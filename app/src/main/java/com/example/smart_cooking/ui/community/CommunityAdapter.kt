@@ -22,6 +22,7 @@ class CommunityAdapter(
     private val onDeleteClick: (RecipeEntity) -> Unit
 ) : ListAdapter<RecipeEntity, CommunityAdapter.PostViewHolder>(DiffCallback) {
 
+    // Tạo ô hiển thị một bài đăng cộng đồng
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(
             R.layout.item_community_post,
@@ -31,6 +32,7 @@ class CommunityAdapter(
         return PostViewHolder(view)
     }
 
+    // Gắn bài đăng vào ô ở vị trí tương ứng
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
@@ -47,13 +49,14 @@ class CommunityAdapter(
         private val btnCommentPost: MaterialButton = itemView.findViewById(R.id.btnCommentPost)
         private val btnDeletePost: ImageButton = itemView.findViewById(R.id.btnDeletePost)
 
+        // Hiện bài đăng: tác giả, món, lượt thích và các nút thích, bình luận, xóa
         fun bind(post: RecipeEntity) {
             tvPostAuthorAvatar.text = if (post.authorAvatar.isBlank()) "👨‍🍳" else post.authorAvatar
             tvPostAuthorName.text = post.authorName
             tvPostCategoryTime.text = "${post.category} • ⏱️ ${post.prepTimeMinutes + post.cookTimeMinutes} phút"
             tvPostTitle.text = post.title
             tvPostDescription.text = post.description
-            tvPostEmoji.text = post.iconEmoji
+            tvPostEmoji.text = post.iconEmoji.replace("🤖", "👨‍🍳")
 
             btnLikePost.text = "❤️ Thả tim (${post.likeCount})"
 
@@ -84,10 +87,12 @@ class CommunityAdapter(
 
     companion object {
         private val DiffCallback = object : DiffUtil.ItemCallback<RecipeEntity>() {
+            // So sánh hai bài đăng có phải cùng một món không
             override fun areItemsTheSame(oldItem: RecipeEntity, newItem: RecipeEntity): Boolean {
                 return oldItem.id == newItem.id
             }
 
+            // So sánh nội dung hai bài đăng để biết có cần vẽ lại ô không
             override fun areContentsTheSame(oldItem: RecipeEntity, newItem: RecipeEntity): Boolean {
                 return oldItem == newItem
             }

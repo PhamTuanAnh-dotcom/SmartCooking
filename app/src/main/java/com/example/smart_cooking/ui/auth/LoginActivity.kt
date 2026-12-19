@@ -20,6 +20,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: SessionManager
 
+    // Dựng màn đăng nhập: kiểm tra tài khoản, đăng nhập nhanh tài khoản demo
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

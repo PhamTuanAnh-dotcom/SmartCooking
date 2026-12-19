@@ -21,6 +21,7 @@ class AiEvaluationFragment : Fragment() {
     private val viewModel: AiEvaluationViewModel by viewModels()
     private lateinit var adapter: AiEvaluationAdapter
 
+    // Tạo giao diện màn đánh giá AI
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,6 +31,7 @@ class AiEvaluationFragment : Fragment() {
         return binding.root
     }
 
+    // Khởi tạo danh sách, sự kiện và dữ liệu sau khi giao diện đã tạo
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -38,12 +40,14 @@ class AiEvaluationFragment : Fragment() {
         observeData()
     }
 
+    // Dựng danh sách nhật ký đánh giá
     private fun setupRecyclerView() {
         adapter = AiEvaluationAdapter()
         binding.rvEvaluationLogs.layoutManager = LinearLayoutManager(requireContext())
         binding.rvEvaluationLogs.adapter = adapter
     }
 
+    // Gắn sự kiện cho nút chạy kiểm thử và nút xóa nhật ký
     private fun setupListeners() {
         binding.btnRunBenchmark.setOnClickListener {
             viewModel.runLiveBenchmarkSuite()
@@ -56,6 +60,7 @@ class AiEvaluationFragment : Fragment() {
         }
     }
 
+    // Theo dõi nhật ký, số liệu trung bình và trạng thái đang chạy
     private fun observeData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.logs.collectLatest { list ->
@@ -89,6 +94,7 @@ class AiEvaluationFragment : Fragment() {
         }
     }
 
+    // Giải phóng binding khi giao diện bị hủy
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

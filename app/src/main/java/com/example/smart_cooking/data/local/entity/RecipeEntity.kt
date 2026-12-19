@@ -1,5 +1,6 @@
 package com.example.smart_cooking.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -19,6 +20,15 @@ data class RecipeEntity(
     val instructions: String,
     val iconEmoji: String = "🍲",
     val imageUrl: String = "",
+    /** Ảnh phụ (ví dụ ảnh từng bước), mỗi URI một dòng */
+    @ColumnInfo(defaultValue = "")
+    val galleryImages: String = "",
+    /** Video chọn từ máy (content://) */
+    @ColumnInfo(defaultValue = "")
+    val videoUri: String = "",
+    /** Link video bên ngoài, ví dụ YouTube */
+    @ColumnInfo(defaultValue = "")
+    val videoUrl: String = "",
     val authorId: Int = 1,
     val authorName: String = "Đầu bếp Smart Cooking",
     val authorAvatar: String = "👨‍🍳",

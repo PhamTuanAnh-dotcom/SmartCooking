@@ -33,6 +33,7 @@ class CommunityFragment : Fragment() {
     private lateinit var communityRepo: CommunityRepository
     private lateinit var adapter: CommunityAdapter
 
+    // Tạo giao diện tab Cộng đồng
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -42,6 +43,7 @@ class CommunityFragment : Fragment() {
         return binding.root
     }
 
+    // Khởi tạo danh sách, sự kiện và dữ liệu sau khi giao diện đã tạo
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -54,6 +56,7 @@ class CommunityFragment : Fragment() {
         observeData()
     }
 
+    // Dựng danh sách bài đăng và xử lý thích, bình luận, xóa, mở chi tiết
     private fun setupRecyclerView() {
         val currentUserId = sessionManager.getUserId()
         val isUserAdmin = sessionManager.getRole() == "ADMIN"
@@ -92,6 +95,7 @@ class CommunityFragment : Fragment() {
         binding.rvCommunityPosts.adapter = adapter
     }
 
+    // Gắn sự kiện cho các nút của tab Cộng đồng
     private fun setupListeners() {
         binding.fabPostRecipe.setOnClickListener {
             val intent = Intent(requireContext(), AddEditRecipeActivity::class.java)
@@ -99,6 +103,7 @@ class CommunityFragment : Fragment() {
         }
     }
 
+    // Theo dõi danh sách công thức công khai và hiển thị
     private fun observeData() {
         viewLifecycleOwner.lifecycleScope.launch {
             communityRepo.publicFeed.collectLatest { list ->
@@ -107,6 +112,7 @@ class CommunityFragment : Fragment() {
         }
     }
 
+    // Mở hộp thoại xem và viết bình luận cho một bài đăng
     private fun showCommentsDialog(recipe: RecipeEntity) {
         val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_comments, null)
         val rvCommentsList: RecyclerView = dialogView.findViewById(R.id.rvCommentsList)
@@ -146,6 +152,7 @@ class CommunityFragment : Fragment() {
         alertDialog.show()
     }
 
+    // Giải phóng binding khi giao diện bị hủy
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
